@@ -31,7 +31,7 @@ const verifyToken = async (req: Request, res: Response, next: NextFunction) => {
         `, [decode.id])
 
         if (user.rowCount === 0) {
-            throw new AppError(400,"User doesn't exists")
+            throw new AppError(401,"User doesn't exists")
         }
 
 

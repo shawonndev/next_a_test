@@ -104,7 +104,20 @@ const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) 
 
     // let availableSeats = null;
 
-    const sold = (Number(event.rows[0].total_seats) - Number(event.rows[0].available_seats))
+
+
+
+    //=================================================
+    const bookings = await pool.query(`
+        SELECT * FROM bookings WHERE event_id=$1 AND status='confirmed'
+        `, [eventId])
+
+    let sold = 0
+    for (const booking of bookings.rows) {
+        sold = sold + Number(booking.tickets_booked)
+    }
+
+
     if (total_seats < sold) {
         throw new AppError(400, "total_seats below tickets sold")
     }
@@ -114,7 +127,6 @@ const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) 
     if (total_seats !== undefined) {
         availableSeats = total_seats - sold
     }
-
 
     const result = await pool.query(`
         UPDATE events

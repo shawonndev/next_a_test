@@ -20,6 +20,7 @@ router.get("/:id",
 router.patch("/:id",
     authMiddleware.verifyToken,
     authMiddleware.verifyRole("organizer"),
+    eventValidation.eventIdValidation,
     eventValidation.updateEventValidation,
     eventController.updateEvent)
 
