@@ -164,20 +164,10 @@ const updateEventValidation = (req: Request, res: Response, next: NextFunction) 
 }
 
 
-const deleteEventValidation = (req: Request, res: Response, next: NextFunction) =>{
-
-try{
-
-}catch(err){
-    next(err)
-}
-
-
-}
+ 
 
 export const eventValidation = {
     createEventValidation,
     eventIdValidation,
-    updateEventValidation,
-    deleteEventValidation
+    updateEventValidation 
 }

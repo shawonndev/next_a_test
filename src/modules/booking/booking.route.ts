@@ -6,9 +6,9 @@ import { bookingValidation } from "./booking.validation";
 const router=Router()
 
 router.post("/",
-    bookingValidation.createBookingValidation,
     authMiddleware.verifyToken,
     authMiddleware.verifyRole('attendee','organizer'),
+    bookingValidation.createBookingValidation,
     bookingController.createBooking)
 
 
@@ -18,9 +18,9 @@ router.get("/",
     bookingController.getBookings)
 
 router.patch("/:id/cancel",
-    bookingValidation.deleteBookingValidation,
     authMiddleware.verifyToken,
     authMiddleware.verifyRole('attendee','organizer'),
+    bookingValidation.deleteBookingValidation,
     bookingController.cancelBooking)
 
 

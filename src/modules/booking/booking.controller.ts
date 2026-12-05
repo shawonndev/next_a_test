@@ -1,51 +1,59 @@
 import type { NextFunction, Request, Response } from "express";
 import { bookingService } from "./booking.service";
+import sendResponse from "../../utils/sendResponse";
 
-const createBooking = async (req: Request, res: Response,next:NextFunction) => {
+const createBooking = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
-        const result= await bookingService.createBookingIntoDB(req.user?.id as string,req.body)
+        const result = await bookingService.createBookingIntoDB(req.user?.id as string, req.body)
 
-        res.status(201).json({
+
+
+
+        sendResponse(res, {
+            statusCode: 201,
             success: true,
             message: "Tickets booked successfully",
-            data:result
+            data: result
         })
     } catch (error: any) {
-         next(error)
+        next(error)
     }
 
 }
-const getBookings = async (req: Request, res: Response) => {
+const getBookings = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
-        const result= await bookingService.getBookingsFromDB(req.user?.id)
-        res.status(201).json({
+        const result = await bookingService.getBookingsFromDB(req.user?.id)
+
+
+        sendResponse(res, {
+            statusCode: 200,
             success: true,
-            message: "Bookings retrived successful",
-            data:result
+            message: "Bookings retrieved successfully",
+            data: result
         })
-    } catch (error: any) {
-        res.status(500).json({
-            success: false,
-            message: error.message || "Internal Server Error",
-            error: error
-        })
+    } catch (error) {
+
+        next(error)
+
     }
-
 }
-const cancelBooking = async (req: Request, res: Response,next:NextFunction) => {
+const cancelBooking = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
-        const result= await bookingService.cancelBookingFromDB(req.user?.id,req.params.id)
+        const result = await bookingService.cancelBookingFromDB(req.user?.id, req.params.id)
 
-        res.status(201).json({
+
+
+        sendResponse(res, {
+            statusCode: 200,
             success: true,
-            message: "Booking Cancelled successful",
-            data:result
+            message: "Booking cancelled successfully",
+            data: result
         })
     } catch (error: any) {
         next(error)

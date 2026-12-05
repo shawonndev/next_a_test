@@ -6,9 +6,9 @@ import { eventValidation } from "./event.validation";
 const router=Router()
 
 router.post("/",
-    eventValidation.createEventValidation,
     authMiddleware.verifyToken,
     authMiddleware.verifyRole("organizer"),
+    eventValidation.createEventValidation,
     eventController.createEvent)
 
 router.get("/",eventController.getEvents)
@@ -17,17 +17,16 @@ router.get("/:id",
     eventValidation.eventIdValidation,
     eventController.getSingelEvent)
 
-router.put("/:id",
-    eventValidation.updateEventValidation,
+router.patch("/:id",
     authMiddleware.verifyToken,
     authMiddleware.verifyRole("organizer"),
+    eventValidation.updateEventValidation,
     eventController.updateEvent)
 
 router.delete("/:id",
-    eventValidation.eventIdValidation,
-    eventValidation.deleteEventValidation,
     authMiddleware.verifyToken,
     authMiddleware.verifyRole("organizer"),
+    eventValidation.eventIdValidation,
     eventController.deleteEvent)
 
 export const eventRoute=router

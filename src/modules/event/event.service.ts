@@ -53,8 +53,8 @@ const getSingelEventFromDB = async (id: string) => {
     `, [id])
 
     if (result.rowCount === 0) {
-                      throw new AppError(404, "Event not found")
-       
+        throw new AppError(404, "Event not found")
+
     }
 
     const organizer = await pool.query(`
@@ -62,7 +62,7 @@ const getSingelEventFromDB = async (id: string) => {
         `, [result.rows[0].organizer_id])
 
     if (organizer.rowCount === 0) {
-                      throw new AppError(404, "Organizer not found")
+        throw new AppError(404, "Organizer not found")
 
     }
     result.rows[0].organizer = {
@@ -86,38 +86,34 @@ const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) 
         `, [eventId])
 
     if (event.rowCount === 0) {
-          throw new AppError(404, "Event not found")
+        throw new AppError(404, "Event not found")
 
     }
     if (event.rows[0].organizer_id !== userId) {
-           throw new AppError(403, "Not the owner")
-       
+        throw new AppError(403, "Not the owner")
+
 
     }
-    const sold=(Number(event.rows[0].total_seats)- Number(event.rows[0].available_seats))
+    // const sold=(Number(event.rows[0].total_seats)- Number(event.rows[0].available_seats))
+    // if (total_seats < sold) {
+    //        throw new AppError(400, "total_seats below tickets sold")
+
+
+    // }
+
+
+    // let availableSeats = null;
+
+    const sold = (Number(event.rows[0].total_seats) - Number(event.rows[0].available_seats))
     if (total_seats < sold) {
-           throw new AppError(400, "total_seats below tickets sold")
-       
-
+        throw new AppError(400, "total_seats below tickets sold")
     }
-
 
     let availableSeats = null;
 
-    // if (total_seats !== undefined) {
-    //     const soldRes = await pool.query(
-    //         `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
-    //    FROM bookings
-    //    WHERE event_id = $1 AND status = 'confirmed'`,
-    //         [eventId]
-    //     );
-
-    //     availableSeats = total_seats - soldRes.rows[0].sold;
-
-    //     if (availableSeats < 0) {
-    //         throw Object.assign(new Error("total_seats cannot be lower than tickets already sold"), { statusCode: 400 });
-    //     }
-    // }
+    if (total_seats !== undefined) {
+        availableSeats = total_seats - sold
+    }
 
 
     const result = await pool.query(`
@@ -140,26 +136,26 @@ const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) 
 }
 
 
-const deleteEventFromDB = async (eventId: string,userId:string) => {
+const deleteEventFromDB = async (eventId: string, userId: string) => {
 
 
 
-    
-    const event= await pool.query(`
+
+    const event = await pool.query(`
         SELECT * FROM events WHERE id=$1
-        `,[eventId])
-    
-    if(event.rowCount===0){
-         throw new AppError(404, "Event not found")
+        `, [eventId])
+
+    if (event.rowCount === 0) {
+        throw new AppError(404, "Event not found")
     }
-    if(event.rows[0].organizer_id!==userId){
-          throw new AppError(403, "Not the owner")
-        
+    if (event.rows[0].organizer_id !== userId) {
+        throw new AppError(403, "Not the owner")
+
     }
 
 
 
-   const bookings = await pool.query(`
+    const bookings = await pool.query(`
         SELECT * FROM bookings WHERE event_id=$1 AND status='confirmed'
         `, [eventId])
 
@@ -168,11 +164,11 @@ const deleteEventFromDB = async (eventId: string,userId:string) => {
     }
 
 
-     await pool.query(`
+    await pool.query(`
     DELETE FROM events WHERE id=$1 
     `, [eventId])
 
- 
+
 }
 
 export const eventService = {

@@ -7,7 +7,7 @@ const createBookingValidation = (req: Request, res: Response, next: NextFunction
         const { event_id, tickets_booked } = req.body ?? {};
         const errors: { field: string; message: string }[] = [];
 
-        if (!Number.isInteger(event_id) || event_id < 1) {
+        if (!Number.isInteger(event_id) || event_id < 1) { 
             errors.push({ field: "event_id", message: "A valid event_id is required" });
         }
 

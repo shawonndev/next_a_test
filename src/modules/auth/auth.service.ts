@@ -8,7 +8,11 @@ const signupUserIntoDB=async(payLoad:any)=>{
 
     const {name,email,password,role}=payLoad
 
-    if(!payLoad || (!name && !email && !password)){const err:any = new Error("validation failure ");err.status=400;throw err}
+    if(!payLoad || (!name && !email && !password)){
+        
+        
+     throw new AppError(400, "Validation failure")
+    }
 
     const hashPassword=await bcrypt.hash(password,10)
 
