@@ -58,10 +58,7 @@ const verifyRole = (...roles: string[]) => {
         try {
 
             if (!roles.includes(req.userRole as string)) {
-                return res.status(403).json({
-                    success: false,
-                    message: "caller is not an organizer"
-                })
+                throw new AppError(403,"Caller is not an organizer")
             }
 
 

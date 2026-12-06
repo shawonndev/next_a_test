@@ -19,9 +19,8 @@ router.get("/",
 
 router.patch("/:id/cancel",
     authMiddleware.verifyToken,
-    authMiddleware.verifyRole('attendee','organizer'),
     bookingValidation.deleteBookingValidation,
     bookingController.cancelBooking)
 
 
-export const bookingRoute=router
+export const bookingRoute=router 

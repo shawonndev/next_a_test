@@ -4,7 +4,7 @@ import { runInNewContext } from "node:vm";
 import sendResponse from "../../utils/sendResponse";
 
 const createEvent=async(req:Request,res:Response,next:NextFunction)=>{
-
+ 
     try{
 
         const result= await eventService.createEventIntoDB(req.user?.id as string,req.body)

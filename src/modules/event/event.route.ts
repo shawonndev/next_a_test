@@ -4,7 +4,7 @@ import { authMiddleware } from "../../middleware/auth.middleware";
 import { eventValidation } from "./event.validation";
 
 const router=Router()
-
+ 
 router.post("/",
     authMiddleware.verifyToken,
     authMiddleware.verifyRole("organizer"),
@@ -19,14 +19,12 @@ router.get("/:id",
 
 router.patch("/:id",
     authMiddleware.verifyToken,
-    authMiddleware.verifyRole("organizer"),
     eventValidation.eventIdValidation,
     eventValidation.updateEventValidation,
     eventController.updateEvent)
 
 router.delete("/:id",
     authMiddleware.verifyToken,
-    authMiddleware.verifyRole("organizer"),
     eventValidation.eventIdValidation,
     eventController.deleteEvent)
 
