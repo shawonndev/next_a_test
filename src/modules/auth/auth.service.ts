@@ -3,12 +3,13 @@ import pool from "../../config/db";
 import config from "../../config/env";
 import bcrypt from "bcrypt"
 import AppError from "../../utils/AppError";
+import type { IuserLoginInfo, IuserSignupInfo } from "../../types";
 
-const signupUserIntoDB=async(payLoad:any)=>{
+const signupUserIntoDB=async({name,email,password,role="attendee"}:IuserSignupInfo)=>{
 
-    const {name,email,password,role}=payLoad
+     
 
-    if(!payLoad || (!name && !email && !password)){
+    if((!name && !email && !password)){
         
         
      throw new AppError(400, "Validation failure")
@@ -25,9 +26,9 @@ const signupUserIntoDB=async(payLoad:any)=>{
 }
  
 
-const loginUserIntoDB=async(payLoad:any)=>{
+const loginUserIntoDB=async({email,password}:IuserLoginInfo)=>{
 
-    const {email,password}=payLoad
+    
 
     const user=await pool.query(`
         SELECT * FROM users WHERE email=$1

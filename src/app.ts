@@ -4,6 +4,7 @@ import { eventRoute } from "./modules/event/event.route";
 import { bookingRoute } from "./modules/booking/booking.route";
 import cookieParser from "cookie-parser";
 import globalErrorHandler from "./middleware/error.middleware";
+import sendResponse from "./utils/sendResponse";
 
 const app:Application=express()
 
@@ -18,9 +19,11 @@ app.use("/api/v1/events",eventRoute)
 app.use("/api/v1/bookings",bookingRoute)
 
 app.get("/",(req:Request,res:Response)=>{
-    res.status(200).json({
+ 
+    sendResponse(res,{
+        statusCode:200,
         success:true,
-        message:"This is root"
+        message:"This is root",
     })
 })
 

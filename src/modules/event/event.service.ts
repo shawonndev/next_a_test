@@ -1,7 +1,8 @@
 import pool from "../../config/db";
+import type { IeventInfo, IeventUpdateInfo } from "../../types";
 import AppError from "../../utils/AppError";
 
-const createEventIntoDB = async (id: string, payLoad: any) => {
+const createEventIntoDB = async (id: string, payLoad: IeventInfo) => {
 
 
 
@@ -19,7 +20,7 @@ const createEventIntoDB = async (id: string, payLoad: any) => {
 
 const getEventsFromDB = async (search: string) => {
 
-    console.log(search);
+    // console.log(search);
 
 
 
@@ -76,7 +77,7 @@ const getSingelEventFromDB = async (id: string) => {
 
 
 
-const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) => {
+const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, userId: string) => {
 
     const { title, description, category, date, location, total_seats, price } = payLoad
 
@@ -105,7 +106,7 @@ const updateEventFromDB = async (eventId: string, payLoad: any, userId: string) 
     }
 
 
-    if (total_seats < sold) {
+    if (total_seats !== undefined && total_seats < sold) {
         throw new AppError(400, "total_seats below tickets sold")
     }
 

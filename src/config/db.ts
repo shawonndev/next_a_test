@@ -15,8 +15,8 @@ export const initDB=async()=>{
         email VARCHAR(250) UNIQUE NOT NULL,
         password VARCHAR(250) NOT NULL,
         role VARCHAR(50) CHECK (role IN('organizer','attendee')) NOT NULL DEFAULT 'attendee',
-        created_at TIMESTAMP  DEFAULT NOW(),
-        updated_at TIMESTAMP  DEFAULT NOW()
+        created_at TIMESTAMPTZ  DEFAULT NOW(),
+        updated_at TIMESTAMPTZ  DEFAULT NOW()
         )
         `)
 
@@ -26,14 +26,14 @@ export const initDB=async()=>{
         title VARCHAR(150) NOT NULL,
         description TEXT NOT NULL,
         category VARCHAR(50) NOT NULL,
-        date TIMESTAMP NOT NULL,
+        date TIMESTAMPTZ NOT NULL,
         location VARCHAR(150) NOT NULL,
         total_seats INT NOT NULL CHECK(total_seats >0),
         available_seats INT NOT NULL CHECK(available_seats >=0 AND total_seats >= available_seats),
         price NUMERIC(10,2) NOT NULL CHECK(price >=0),
         organizer_id INT NOT NULL REFERENCES users(id),
-        created_at TIMESTAMP  DEFAULT NOW(),
-        updated_at TIMESTAMP  DEFAULT NOW()
+        created_at TIMESTAMPTZ  DEFAULT NOW(),
+        updated_at TIMESTAMPTZ  DEFAULT NOW()
         )
         `)
 
@@ -45,11 +45,12 @@ export const initDB=async()=>{
         tickets_booked INT NOT NULL CHECK(tickets_booked > 0),
         total_price NUMERIC(14,2) NOT NULL CHECK(total_price >= 0),
         status VARCHAR(50) NOT NULL DEFAULT 'confirmed' CHECK( status IN('confirmed','cancelled')),
-        created_at TIMESTAMP  DEFAULT NOW(),
-        updated_at TIMESTAMP  DEFAULT NOW()
+        created_at TIMESTAMPTZ  DEFAULT NOW(),
+        updated_at TIMESTAMPTZ  DEFAULT NOW()
     )`)
    
     
-}
+} 
 
 export default pool
+ 

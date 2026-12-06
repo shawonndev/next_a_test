@@ -15,7 +15,7 @@ const signupUser = async (req: Request, res: Response,next:NextFunction) => {
             data: result
         })
 
-    } catch (error: any) {
+    } catch (error) {
 
         next(error)
  
@@ -34,7 +34,7 @@ const loginUser = async (req: Request, res: Response, next: NextFunction) => {
             message: "Login successful",
             data: result
         })
-    } catch (error: any) {
+    } catch (error) {
         next(error)
     }
 

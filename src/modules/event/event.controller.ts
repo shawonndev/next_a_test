@@ -41,7 +41,7 @@ const getEvents=async(req:Request,res:Response,next:NextFunction)=>{
             data:result
         })
 
-    }catch(error:any){
+    }catch(error){
          next(error)
     }
 
@@ -81,7 +81,7 @@ const updateEvent=async(req:Request,res:Response,next:NextFunction)=>{
             data:result
         })
 
-    }catch(error:any){
+    }catch(error){
       next(error)
     }
 
@@ -100,7 +100,7 @@ const deleteEvent=async(req:Request,res:Response,next:NextFunction)=>{
             data:null
         })
 
-    }catch(error:any){
+    }catch(error){
         next(error)
     }
 }

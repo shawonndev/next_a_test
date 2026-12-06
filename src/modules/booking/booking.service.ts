@@ -1,7 +1,8 @@
 import pool from "../../config/db";
+import type { IbookingInfo } from "../../types";
 import AppError from "../../utils/AppError";
 
-const createBookingIntoDB = async (userId: string, payLoad: any) => {
+const createBookingIntoDB = async (userId: string, payLoad: IbookingInfo) => {
 
     const { event_id, tickets_booked } = payLoad
 
@@ -77,7 +78,7 @@ const getBookingsFromDB = async (userId: string) => {
             `, [item.event_id])
 
             const { id, title, date, location } = event.rows[0]
-            console.log(item);
+            // console.log(item);
 
             delete item.event_id
             delete item.attendee_id
@@ -99,7 +100,7 @@ const getBookingsFromDB = async (userId: string) => {
 
 }
 
-const cancelBookingFromDB = async (userId: string, bookingId: any) => {
+const cancelBookingFromDB = async (userId: string, bookingId: string) => {
 
     const booking = await pool.query(`
         SELECT * FROM bookings WHERE id=$1

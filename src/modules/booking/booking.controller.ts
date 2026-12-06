@@ -17,7 +17,7 @@ const createBooking = async (req: Request, res: Response, next: NextFunction) =>
             message: "Tickets booked successfully",
             data: result
         })
-    } catch (error: any) {
+    } catch (error) {
         next(error)
     }
 
@@ -45,7 +45,7 @@ const cancelBooking = async (req: Request, res: Response, next: NextFunction) =>
 
     try {
 
-        const result = await bookingService.cancelBookingFromDB(req.user?.id, req.params.id)
+        const result = await bookingService.cancelBookingFromDB(req.user?.id, req.params.id as string)
 
 
 
@@ -55,7 +55,7 @@ const cancelBooking = async (req: Request, res: Response, next: NextFunction) =>
             message: "Booking cancelled successfully",
             data: result
         })
-    } catch (error: any) {
+    } catch (error) {
         next(error)
     }
 

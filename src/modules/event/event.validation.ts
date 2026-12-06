@@ -50,7 +50,7 @@ const createEventValidation = (req: Request, res: Response, next: NextFunction) 
 
 
         next()
-    } catch (error: any) {
+    } catch (error) {
         next(error)
     }
 }
