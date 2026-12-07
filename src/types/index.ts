@@ -3,7 +3,7 @@ export interface IuserSignupInfo {
     name: string;
     email: string;
     password: string;
-    role?: "organizer" | "attendee"
+    role: "organizer" | "attendee"
 
 }
 export interface IuserLoginInfo {

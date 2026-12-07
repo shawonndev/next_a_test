@@ -20,22 +20,18 @@ const createEventIntoDB = async (id: string, payLoad: IeventInfo) => {
 
 const getEventsFromDB = async (search: string) => {
 
-    // console.log(search);
-
-
-
     let sql =`
-        SELECT * FROM events  
+        SELECT * FROM events  ORDER BY created_at DESC
         `
-    let params: any = []
+    let params: any[] = []
 
-    if (search && search !== "") {
+    if (search !== "") {
         sql =`
-        SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1
+        SELECT * FROM events WHERE title ILIKE $1 OR description ILIKE $1 ORDER BY created_at DESC
         `
-        params.push(`%${search}%`)
+        params=[`%${search}%`]
     }
-    sql += `ORDER BY created_at DESC`
+    
     let result = await pool.query(sql, params)
 
     return result.rows
@@ -44,18 +40,12 @@ const getEventsFromDB = async (search: string) => {
 
 const getSingelEventFromDB = async (id: string) => {
 
-
-
-
-
-
     let result = await pool.query(`
     SELECT * FROM events WHERE id=$1
     `, [id])
 
     if (result.rowCount === 0) {
         throw new AppError(404, "Event not found")
-
     }
 
     const organizer = await pool.query(`
@@ -64,7 +54,6 @@ const getSingelEventFromDB = async (id: string) => {
 
     if (organizer.rowCount === 0) {
         throw new AppError(404, "Organizer not found")
-
     }
     result.rows[0].organizer = {
         id: organizer.rows[0].id,
@@ -81,19 +70,15 @@ const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, use
 
     const { title, description, category, date, location, total_seats, price } = payLoad
 
-
     const event = await pool.query(`
         SELECT * FROM events WHERE id=$1
         `, [eventId])
 
     if (event.rowCount === 0) {
         throw new AppError(404, "Event not found")
-
     }
     if (event.rows[0].organizer_id !== userId) {
         throw new AppError(403, "Not the owner")
-
-
     }
  
     const bookings = await pool.query(`
@@ -105,9 +90,8 @@ const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, use
         sold = sold + Number(booking.tickets_booked)
     }
 
-
     if (total_seats !== undefined && total_seats < sold) {
-        throw new AppError(400, "total_seats below tickets sold")
+        throw new AppError(400, "Bad Request")
     }
 
     let availableSeats = null;
@@ -138,9 +122,6 @@ const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, use
 
 const deleteEventFromDB = async (eventId: string, userId: string) => {
 
-
-
-
     const event = await pool.query(`
         SELECT * FROM events WHERE id=$1
         `, [eventId])
@@ -150,25 +131,19 @@ const deleteEventFromDB = async (eventId: string, userId: string) => {
     }
     if (event.rows[0].organizer_id !== userId) {
         throw new AppError(403, "Not the owner")
-
     }
-
-
 
     const bookings = await pool.query(`
         SELECT * FROM bookings WHERE event_id=$1 AND status='confirmed'
         `, [eventId])
 
     if (bookings.rowCount !== 0) {
-        throw new AppError(400, "Event has confirmed bookings")
+        throw new AppError(400, "Bad Request")
     }
-
 
     await pool.query(`
     DELETE FROM events WHERE id=$1 
     `, [eventId])
-
-
 }
 
 export const eventService = {

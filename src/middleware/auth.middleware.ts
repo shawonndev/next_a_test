@@ -9,21 +9,13 @@ import AppError from "../utils/AppError";
 const verifyToken = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
-
-
-
-
-
+ 
         if (!req.headers?.authorization) {
             throw new AppError(401,"missing/invalid token")
-        }
-
+        } 
 
         const jwtToken = req.headers.authorization.trim().split(" ").at(-1)
-
-
-
-
+ 
         const decode = jwt.verify(jwtToken as string, config.JWT_SECRET) as JwtPayload
 
         const user = await pool.query(`
@@ -31,18 +23,10 @@ const verifyToken = async (req: Request, res: Response, next: NextFunction) => {
         `, [decode.id])
 
         if (user.rowCount === 0) {
-            throw new AppError(401,"User doesn't exists")
+            throw new AppError(404,"User doesn't exists")
         }
 
-
-
-
-        req.userRole = user.rows[0].role
         req.user = decode
-
-
-
-
         next()
 
     } catch (error) {
@@ -56,14 +40,10 @@ const verifyRole = (...roles: string[]) => {
     return async (req: Request, res: Response, next: NextFunction) => {
 
         try {
-
-            if (!roles.includes(req.userRole as string)) {
+            if (!roles.includes(req.user?.role as string)) {
                 throw new AppError(403,"Caller is not an organizer")
             }
-
-
             next()
-
         } catch (error) {
             next(error)
         }

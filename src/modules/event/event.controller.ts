@@ -3,110 +3,90 @@ import { eventService } from "./event.service";
 import { runInNewContext } from "node:vm";
 import sendResponse from "../../utils/sendResponse";
 
-const createEvent=async(req:Request,res:Response,next:NextFunction)=>{
- 
-    try{
+const createEvent = async (req: Request, res: Response, next: NextFunction) => {
 
-        const result= await eventService.createEventIntoDB(req.user?.id as string,req.body)
-
-
- 
+    try {
+        const result = await eventService.createEventIntoDB(req.user?.id as string, req.body)
 
         sendResponse(res, {
             statusCode: 201,
-            success:true,
-            message:"Event created successfully",
-            data:result
+            success: true,
+            message: "Event created successfully",
+            data: result
         })
-        
-    }catch(error){
+    } catch (error) {
         next(error)
     }
 
 
 }
 
-const getEvents=async(req:Request,res:Response,next:NextFunction)=>{
+const getEvents = async (req: Request, res: Response, next: NextFunction) => {
 
-    try{
-         
+    try {
+        const search = (req.query.search as string) || "";
+        const result = await eventService.getEventsFromDB(search)
 
-        const result=await eventService.getEventsFromDB(req.query.search as string)
-
- 
         sendResponse(res, {
             statusCode: 200,
-            success:true,
-            message:"Events retrieved successfully",
-            data:result
+            success: true,
+            message: "Events retrieved successfully",
+            data: result
         })
-
-    }catch(error){
-         next(error)
+    } catch (error) {
+        next(error)
     }
-
 }
-const getSingelEvent=async(req:Request,res:Response,next:NextFunction)=>{
-   try{
+const getSingelEvent = async (req: Request, res: Response, next: NextFunction) => {
+    try {
 
-    const {id}=req.params
- 
-    const result = await eventService.getSingelEventFromDB(id as string)
-
- 
+        const { id } = req.params
+        const result = await eventService.getSingelEventFromDB(id as string)
 
         sendResponse(res, {
             statusCode: 200,
-            success:true,
-            message:"Event retrieved successfully",
-            data:result
+            success: true,
+            message: "Event retrieved successfully",
+            data: result
         })
- 
-    }catch(error){
-         next(error)
+    } catch (error) {
+        next(error)
     }
-
 }
-const updateEvent=async(req:Request,res:Response,next:NextFunction)=>{
-   try{
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
 
+    try {
 
-    const result= await eventService.updateEventFromDB(req.params.id as string,req.body,req.user?.id as string)
+        const result = await eventService.updateEventFromDB(req.params.id as string, req.body, req.user?.id as string)
 
- 
         sendResponse(res, {
             statusCode: 200,
-            success:true,
-            message:"Event updated successfully",
-            data:result
+            success: true,
+            message: "Event updated successfully",
+            data: result
         })
-
-    }catch(error){
-      next(error)
+    } catch (error) {
+        next(error)
     }
-
 }
-const deleteEvent=async(req:Request,res:Response,next:NextFunction)=>{
+const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
 
-   try{
-
-    await eventService.deleteEventFromDB(req.params.id as string,req.user?.id as string)
- 
+    try {
+        await eventService.deleteEventFromDB(req.params.id as string, req.user?.id as string)
 
         sendResponse(res, {
             statusCode: 200,
-            success:true,
-            message:"Event deleted successfully",
-            data:null
+            success: true,
+            message: "Event deleted successfully",
+            data: null
         })
-
-    }catch(error){
+    } catch (error) {
         next(error)
     }
 }
 
 
-export const eventController={
+export const eventController = {
     createEvent,
     getEvents,
     getSingelEvent,
