@@ -12,40 +12,28 @@ const createBookingIntoDB = async (userId: string, payLoad: IbookingInfo) => {
 
     if (event.rowCount === 0) {
         throw new AppError(404, "Event not found")
-
     }
-
-
-
 
     if (event.rows[0].organizer_id === userId) {
         throw new AppError(403, "organizers cannot book their own events")
-
-
     }
 
     if (new Date(event.rows[0].date) < new Date()) {
-        throw new AppError(400, "Event already passed")
+        throw new AppError(400, "Bad Request")
     }
 
-
     if (event.rows[0].available_seats < 1) {
-        throw new AppError(400, "Sold out")
-
+        throw new AppError(400, "Bad Request")
     }
 
     if (tickets_booked > event.rows[0].available_seats) {
-        throw new AppError(400, "Insufficient seats")
-
+        throw new AppError(400, "Bad Request")
     }
-
 
     const result = await pool.query(`
         INSERT INTO bookings(event_id,attendee_id,tickets_booked,total_price,status)
         VALUES ($1,$2,$3,$4,$5) RETURNING *
         `, [event_id, userId, tickets_booked, tickets_booked * event.rows[0].price,  'confirmed'])
-
-
 
     await pool.query(`
         UPDATE events
@@ -53,7 +41,7 @@ const createBookingIntoDB = async (userId: string, payLoad: IbookingInfo) => {
         available_seats=COALESCE($1,available_seats),
         updated_at=NOW()
         WHERE id=$2
-        `, [event.rows[0].available_seats - tickets_booked, event_id])
+        `, [Number(event.rows[0].available_seats) - tickets_booked, event_id])
 
     return result.rows[0]
 }
@@ -65,39 +53,32 @@ const getBookingsFromDB = async (userId: string) => {
         SELECT * FROM bookings WHERE attendee_id=$1 ORDER BY created_at DESC
         `, [userId])
 
-
     if (bookings.rowCount === 0) {
         return []
     }
 
     const result = await Promise.all(
-        bookings.rows.map(async (item) => {
+        bookings.rows.map(async (booking) => {
 
             const event = await pool.query(`
             SELECT * FROM events WHERE id=$1
-            `, [item.event_id])
+            `, [booking.event_id])
 
             const { id, title, date, location } = event.rows[0]
-            // console.log(item);
 
-            delete item.event_id
-            delete item.attendee_id
-            delete item.updated_at
+            delete booking.event_id
+            delete booking.attendee_id
+            delete booking.updated_at 
             return {
-                id: item.id,
+                id: booking.id,
                 event: { id, title, date, location },
-                ...item
+                ...booking
             }
-
 
         })
     )
 
-
-
     return await result
-
-
 }
 
 const cancelBookingFromDB = async (userId: string, bookingId: string) => {
@@ -107,19 +88,15 @@ const cancelBookingFromDB = async (userId: string, bookingId: string) => {
         `, [bookingId])
     if (booking.rowCount === 0) {
         throw new AppError(404, "Booking not found")
-
     }
     if (booking.rows[0].attendee_id !== userId) {
         throw new AppError(403, "Booking belongs to another user")
-
     }
 
     if (booking.rows[0].status === "cancelled") {
         throw new AppError(409, "Booking Already Canceled")
-
     }
 
-  
     const event = await pool.query(`
         SELECT date FROM events WHERE id=$1
         `, [booking.rows[0].event_id])
@@ -128,14 +105,12 @@ const cancelBookingFromDB = async (userId: string, bookingId: string) => {
         throw new AppError(400, "Event already passed")
     }
 
-
     const result = await pool.query(`
         UPDATE bookings
         SET
         status='cancelled',
         updated_at=NOW()
         WHERE id=$1 RETURNING *
-
         `, [bookingId])
 
     await pool.query(`

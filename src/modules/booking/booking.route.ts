@@ -14,7 +14,6 @@ router.post("/",
 
 router.get("/",
     authMiddleware.verifyToken,
-    authMiddleware.verifyRole('attendee','organizer'),
     bookingController.getBookings)
 
 router.patch("/:id/cancel",
@@ -23,4 +22,4 @@ router.patch("/:id/cancel",
     bookingController.cancelBooking)
 
 
-export const bookingRoute=router 
+export const bookingRoute=router  

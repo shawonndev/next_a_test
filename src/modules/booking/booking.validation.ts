@@ -12,8 +12,8 @@ const createBookingValidation = (req: Request, res: Response, next: NextFunction
         }
 
         if (!Number.isInteger(tickets_booked) || tickets_booked < 1) {
-            errors.push({ field: "tickets_booked", message: "Must be at least 1" });
-        }
+            errors.push({ field: "tickets_booked", message: "A valid number is required and Must be at least 1" });
+        } 
 
         if (errors.length > 0) {
             throw new AppError(400, "Validation Error", errors);
@@ -37,13 +37,10 @@ const deleteBookingValidation = (req: Request, res: Response, next: NextFunction
                 { field: "id", message: "Invalid id" },
             ])
         }
-
         next()
-
     } catch (err) {
         next(err)
     }
-
 }
 export const bookingValidation = {
     createBookingValidation,
