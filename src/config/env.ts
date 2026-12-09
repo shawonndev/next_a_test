@@ -17,4 +17,4 @@ const config={
     JWT_EXPIRES_IN:process.env.JWT_EXPIRES_IN as  SignOptions["expiresIn"] || "7d"
 }
 
-export default config 
+export default config  

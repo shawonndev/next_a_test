@@ -19,7 +19,7 @@ const signupUserIntoDB=async({name,email,password,role}:IuserSignupInfo)=>{
  
 
 const loginUserIntoDB=async({email,password}:IuserLoginInfo)=>{
-
+ 
     
 
     const user=await pool.query(`

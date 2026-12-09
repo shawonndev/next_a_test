@@ -1,14 +1,15 @@
-import pg from "pg"
+import { Pool } from "pg"
 import config from "./env";
 
-const pool=new pg.Pool({
-    connectionString:config.DATABASE_URL
+const pool = new Pool({
+    connectionString: config.DATABASE_URL
 })
- 
 
-export const initDB=async()=>{
 
-   await pool.query(`
+export const initDB = async () => {
+    try {
+
+        await pool.query(`
         CREATE TABLE IF NOT EXISTS users(
         id SERIAL PRIMARY KEY,
         name VARCHAR(250) NOT NULL,
@@ -20,7 +21,7 @@ export const initDB=async()=>{
         )
         `)
 
-    await pool.query(`
+        await pool.query(`
         CREATE TABLE IF NOT EXISTS events(
         id SERIAL PRIMARY KEY,
         title VARCHAR(150) NOT NULL,
@@ -37,7 +38,7 @@ export const initDB=async()=>{
         )
         `)
 
-    await pool.query(`
+        await pool.query(`
         CREATE TABLE IF NOT EXISTS bookings(
         id SERIAL PRIMARY KEY,
         event_id INT NOT NULL REFERENCES events(id) ON DELETE CASCADE,
@@ -48,9 +49,13 @@ export const initDB=async()=>{
         created_at TIMESTAMPTZ  DEFAULT NOW(),
         updated_at TIMESTAMPTZ  DEFAULT NOW()
     )`)
-   
-    
-} 
+
+
+    } catch (err) {
+        console.log(err);
+
+    }
+
+}
 
 export default pool
- 

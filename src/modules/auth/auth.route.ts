@@ -16,4 +16,4 @@ router.post("/login",
 )
 
 
-export const authRoute=router 
+export const authRoute=router  

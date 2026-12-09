@@ -118,7 +118,7 @@ const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, use
     return result.rows[0]
 
 }
-
+ 
 
 const deleteEventFromDB = async (eventId: string, userId: string) => {
 
