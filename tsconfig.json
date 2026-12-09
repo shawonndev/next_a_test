@@ -9,7 +9,8 @@
     // See also https://aka.ms/tsconfig/module
     "module": "esnext",
     "target": "esnext",
-    "types": [],
+    "moduleResolution": "bundler",
+    "types": ["node"],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
@@ -41,5 +42,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true,
   },
-  "include":["src/**/*"]
+  "include":["src/**/*.ts"],
+  "exclude":["node_modules","dist"]
 }
