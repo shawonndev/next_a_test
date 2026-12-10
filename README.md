@@ -17,17 +17,15 @@ All events are publicly visible; there is no draft/published state.
 
 🔗 **GitHub Repository:** https://github.com/shawonndev/next_a_test
 
----
+🔗 **Live URL::** https://next-a-test.vercel.app/
 
-## 🌍 Live Deployment
+ 🎥 **Interview Video link:**
+ 
+  `1.JWT Authentication Flow:`https://drive.google.com/file/d/1h4ABvRItiP7b9KExSxBAcq7Dk1MES2pl/view?usp=sharing
 
-**Live URL:** `TODO: add your live deployment URL here`
+  `2.SQL Injection & Parameterized Queries:`https://drive.google.com/file/d/1RZi7nVX6Gqk5S-MRq7NjA2N3YBR8lrhv/view?usp=drive_link
 
-**API Base URL:** `TODO: <your-live-url>/api/v1`
-
-Opening the root URL returns a `"This is root"` success response, which confirms the server is up.
-
----
+ 
 
 ## 🚀 Setup Instructions
 
@@ -94,18 +92,13 @@ JWT_EXPIRES_IN=7d
 
 > The `.env` file is git-ignored. Never commit real credentials.
 
----
 
-## 🎤 Technical Interview Video
-
-🎥 **Video link:** `TODO: add your Google Drive (Anyone with the link) or YouTube (Unlisted) URL`
-
----
 
 ## 🌐 API Documentation
 
 **Base URL (local):** `http://localhost:3000/api/v1`
-**Base URL (live):** `TODO: <your-live-url>/api/v1`
+
+**Base URL (live):** `https://next-a-test.vercel.app/api/v1`
 
 ### Endpoint Summary
 
