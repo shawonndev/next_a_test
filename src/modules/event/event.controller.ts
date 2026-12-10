@@ -25,7 +25,7 @@ const getEvents = async (req: Request, res: Response, next: NextFunction) => {
 
     try {
         const search = (req.query.search as string) || "";
-        const result = await eventService.getEventsFromDB(search)
+        const result = await eventService.getEventsFromDB(search.trim())
 
         sendResponse(res, {
             statusCode: 200,
@@ -40,8 +40,8 @@ const getEvents = async (req: Request, res: Response, next: NextFunction) => {
 const getSingelEvent = async (req: Request, res: Response, next: NextFunction) => {
     try {
 
-        const { id } = req.params
-        const result = await eventService.getSingelEventFromDB(id as string)
+        const eventId=req.params.id as string        
+        const result = await eventService.getSingelEventFromDB(eventId.trim())
 
         sendResponse(res, {
             statusCode: 200,

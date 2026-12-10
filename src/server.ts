@@ -4,7 +4,7 @@ import config from "./config/env";
 
 const main=async()=>{
 
-    initDB()
+    initDB() 
 
     app.listen(config.PORT,()=>{
         console.log(`Server started at port ${config.PORT}`);

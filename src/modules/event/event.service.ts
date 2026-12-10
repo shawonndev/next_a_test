@@ -91,7 +91,7 @@ const updateEventFromDB = async (eventId: string, payLoad: IeventUpdateInfo, use
     }
 
     if (total_seats !== undefined && total_seats < sold) {
-        throw new AppError(400, "Bad Request")
+        throw new AppError(400, "Bad Request,total_seats below tickets sold")
     }
 
     let availableSeats = null;
@@ -138,7 +138,7 @@ const deleteEventFromDB = async (eventId: string, userId: string) => {
         `, [eventId])
 
     if (bookings.rowCount !== 0) {
-        throw new AppError(400, "Bad Request")
+        throw new AppError(400, "Bad Request,event has confirmed bookings")
     }
 
     await pool.query(`

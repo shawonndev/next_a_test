@@ -60,7 +60,8 @@ const eventIdValidation = (req: Request, res: Response, next: NextFunction) => {
 
     try {
 
-        const id = String(req.params.id);
+        const idString = String(req.params.id);
+        const id= idString.trim()
 
         if (!/^\d+$/.test(id) || Number(id) < 1) {
             throw new AppError(400, "Validation Error", [

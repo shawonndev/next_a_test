@@ -19,15 +19,15 @@ const createBookingIntoDB = async (userId: string, payLoad: IbookingInfo) => {
     }
 
     if (new Date(event.rows[0].date) < new Date()) {
-        throw new AppError(400, "Bad Request")
+        throw new AppError(400, "Bad Request,event already passed")
     }
 
     if (event.rows[0].available_seats < 1) {
-        throw new AppError(400, "Bad Request")
+        throw new AppError(400, "Bad Request,Sold Out ")
     }
 
     if (tickets_booked > event.rows[0].available_seats) {
-        throw new AppError(400, "Bad Request")
+        throw new AppError(400, "Bad Request,Insufficient seats")
     }
 
     const result = await pool.query(`

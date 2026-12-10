@@ -310,7 +310,7 @@ var updateEventFromDB = async (eventId, payLoad, userId) => {
     sold = sold + Number(booking.tickets_booked);
   }
   if (total_seats !== void 0 && total_seats < sold) {
-    throw new AppError_default(400, "Bad Request");
+    throw new AppError_default(400, "Bad Request,total_seats below tickets sold");
   }
   let availableSeats = null;
   if (total_seats !== void 0) {
@@ -346,7 +346,7 @@ var deleteEventFromDB = async (eventId, userId) => {
         SELECT * FROM bookings WHERE event_id=$1 AND status='confirmed'
         `, [eventId]);
   if (bookings.rowCount !== 0) {
-    throw new AppError_default(400, "Bad Request");
+    throw new AppError_default(400, "Bad Request,event has confirmed bookings");
   }
   await db_default.query(`
     DELETE FROM events WHERE id=$1 
@@ -378,7 +378,7 @@ var createEvent = async (req, res, next) => {
 var getEvents = async (req, res, next) => {
   try {
     const search = req.query.search || "";
-    const result = await eventService.getEventsFromDB(search);
+    const result = await eventService.getEventsFromDB(search.trim());
     sendResponse_default(res, {
       statusCode: 200,
       success: true,
@@ -391,8 +391,8 @@ var getEvents = async (req, res, next) => {
 };
 var getSingelEvent = async (req, res, next) => {
   try {
-    const { id } = req.params;
-    const result = await eventService.getSingelEventFromDB(id);
+    const eventId = req.params.id;
+    const result = await eventService.getSingelEventFromDB(eventId.trim());
     sendResponse_default(res, {
       statusCode: 200,
       success: true,
@@ -513,7 +513,8 @@ var createEventValidation = (req, res, next) => {
 };
 var eventIdValidation = (req, res, next) => {
   try {
-    const id = String(req.params.id);
+    const idString = String(req.params.id);
+    const id = idString.trim();
     if (!/^\d+$/.test(id) || Number(id) < 1) {
       throw new AppError_default(400, "Validation Error", [
         { field: "id", message: "Invalid id" }
@@ -626,13 +627,13 @@ var createBookingIntoDB = async (userId, payLoad) => {
     throw new AppError_default(403, "organizers cannot book their own events");
   }
   if (new Date(event.rows[0].date) < /* @__PURE__ */ new Date()) {
-    throw new AppError_default(400, "Bad Request");
+    throw new AppError_default(400, "Bad Request,event already passed");
   }
   if (event.rows[0].available_seats < 1) {
-    throw new AppError_default(400, "Bad Request");
+    throw new AppError_default(400, "Bad Request,Sold Out ");
   }
   if (tickets_booked > event.rows[0].available_seats) {
-    throw new AppError_default(400, "Bad Request");
+    throw new AppError_default(400, "Bad Request,Insufficient seats");
   }
   const result = await db_default.query(`
         INSERT INTO bookings(event_id,attendee_id,tickets_booked,total_price,status)
